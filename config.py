@@ -17,7 +17,9 @@ class Config:
         if os.path.exists(os.path.join(self.base_dir, 'config.json')):
             self._config =  json.loads(self.read_file(os.path.join(self.base_dir, 'config.json')))
         else:
-            self._config = {"ngrok_auth_token": ""}
+            os.makedirs(os.path.join(self.base_dir, "SharedFiles"), exist_ok=True)
+            self._config = {"ngrok_auth_token": "", "file_sharing_path": os.path.join(self.base_dir, "SharedFiles")}
+
 
     @staticmethod
     def read_file(path: str) -> str:
